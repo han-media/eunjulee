@@ -19,12 +19,19 @@ main > .under-construction {
   min-height: 0;
   max-width: 68ch;
   margin: 0 auto;
-  padding: 8px var(--gutter, 24px) 40px;
+  padding: 8px var(--gutter, 24px);
   text-align: center;
   line-height: 1.6;
 }
 main > .under-construction > :first-child { margin-top: 0; }
 main > .under-construction > :last-child { margin-bottom: 0; }
+main > .home-gallery-link {
+  margin: 0;
+  padding: 0 var(--gutter, 24px) 40px;
+  text-align: center;
+  line-height: 1.6;
+}
+.home-gallery-link a { text-decoration: underline; text-underline-offset: .18em; }
 </style><style>
 .home-feature {
   box-sizing: border-box;
@@ -63,74 +70,96 @@ main > .under-construction > :last-child { margin-bottom: 0; }
 }
 </style>
 <!-- /editor:home-style -->
-<!-- editor:art-lightbox-style -->
+<!-- editor:image-order-fallback -->
+<noscript><style>img[data-ordered-src],.home-feature__controls{display:none}</style></noscript>
+<!-- /editor:image-order-fallback -->
+<!-- editor:gallery-header -->
 <style>
-.gallery-zoomable, .home-feature__photo { cursor: zoom-in; }
-.gallery-zoomable:focus-visible, .home-feature__photo:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
-.home-feature__photo { display: block; width: 100%; padding: 0; border: 0; background: transparent; }
-html.gallery-lightbox-open { overflow: hidden; }
-.gallery-lightbox {
+html {
+  --gallery-header-fallback: 64px;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  scroll-padding-top: var(--gallery-header-height, var(--gallery-header-fallback));
+}
+html:has(.gallery-header > .art-tabs) { --gallery-header-fallback: 108px; }
+html:has(> body > .gallery-header), body:has(> .gallery-header) {
+  transform: none !important;
+  translate: none !important;
+  perspective: none !important;
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  contain: none !important;
+  will-change: auto !important;
+}
+body:has(> .gallery-header) {
   box-sizing: border-box;
-  width: min(1400px, calc(100% - 24px));
-  max-width: none;
-  max-height: none;
-  margin: auto;
-  padding: 0;
-  overflow: visible;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #fff;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-top: var(--gallery-header-height, var(--gallery-header-fallback));
 }
-.gallery-lightbox::backdrop { background: rgba(18, 22, 21, .84); }
-.gallery-lightbox__body {
-  position: relative;
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
+.gallery-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  min-width: 0;
+  background: #fff;
+}
+.gallery-header > .site-nav {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  translate: none !important;
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  background: #fff;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.art-tabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: clamp(16px, 4vw, 28px);
+  max-width: var(--content-max, 72rem);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0 var(--gutter, 24px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  background: #fff;
+}
+.art-tabs::-webkit-scrollbar { display: none; }
+.art-tabs a {
+  flex: 0 0 auto;
+  display: flex;
   align-items: center;
-  gap: clamp(6px, 2vw, 20px);
-  padding-top: 48px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 7px 0;
+  white-space: nowrap;
+  color: var(--color-text-muted, #595959);
+  border-bottom: 2px solid transparent;
 }
-.gallery-lightbox__image {
-  grid-area: 1 / 2;
-  display: block;
-  width: 100%;
-  height: calc(100vh - 76px);
-  height: calc(100dvh - 76px);
-  object-fit: contain;
+.art-tabs a[aria-current] {
+  color: var(--color-text, #222);
+  border-color: var(--color-accent, #52796f);
 }
-.gallery-lightbox button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(18, 22, 21, .66);
-  color: inherit;
-  font: 26px/1 system-ui, sans-serif;
-  cursor: pointer;
-}
-.gallery-lightbox button:hover { background: rgba(18, 22, 21, .95); }
-.gallery-lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.gallery-lightbox [data-prev] { grid-area: 1 / 1; }
-.gallery-lightbox [data-next] { grid-area: 1 / 3; }
-.gallery-lightbox .gallery-lightbox__close { position: absolute; top: 0; right: 0; }
-.gallery-lightbox [hidden] { display: none; }
-@media (max-width: 600px) {
-  .gallery-lightbox__body { grid-template-columns: minmax(0, 1fr); }
-  .gallery-lightbox__image { grid-area: 1 / 1; }
-  .gallery-lightbox [data-prev], .gallery-lightbox [data-next] { grid-area: 1 / 1; z-index: 1; }
-  .gallery-lightbox [data-prev] { justify-self: start; }
-  .gallery-lightbox [data-next] { justify-self: end; }
-}
+.art-tabs a:focus-visible { outline-offset: -3px; }
+.gallery-header:has(.art-tabs) { border-bottom: 1px solid #ddd; }
 </style>
-<!-- /editor:art-lightbox-style -->
+<script defer src="js/gallery-header.js"></script>
+<!-- /editor:gallery-header -->
 </head>
 <body class="page-fade-in">
 
-  <nav class="site-nav">
+  <header class="gallery-header">
+<nav class="site-nav">
     <a href="index.html" class="site-nav__name">Eun Ju Lee Gallery</a>
     <button class="site-nav__menu-toggle" aria-expanded="false" aria-controls="primary-menu">Menu</button>
     <ul class="site-nav__menu" id="primary-menu">
@@ -145,13 +174,14 @@ html.gallery-lightbox-open { overflow: hidden; }
       </li>
     </ul>
   </nav>
+</header>
 
   <main>
 <!-- editor:home-feature -->
-<section class="home-feature" id="home-feature" aria-label="Featured artwork" data-lightbox-artworks="[{&quot;images&quot;: [&quot;images/art/IMG_0880.jpg&quot;], &quot;title&quot;: &quot;A Girl on a Stormy Beach&quot;}]">
+<section class="home-feature" id="home-feature" aria-label="Featured artwork">
 <div class="home-feature__track">
 <figure>
-  <button type="button" class="home-feature__photo" data-lightbox-slide="0" aria-label="Enlarge photo of A Girl on a Stormy Beach"><img src="images/art/IMG_0880.jpg" alt="A Girl on a Stormy Beach"></button>
+  <img src="images/art/IMG_0880.jpg" alt="A Girl on a Stormy Beach" decoding="async" fetchpriority="high">
   <figcaption><h2>A Girl on a Stormy Beach</h2>
       <p>Flower</p></figcaption>
 </figure>
@@ -163,6 +193,10 @@ html.gallery-lightbox-open { overflow: hidden; }
     <section class="under-construction">
       <p>Still under construction. Some works available under "My Art".</p>
     </section>
+<!-- editor:home-gallery-link -->
+<p class="home-gallery-link">Check out the full gallery <a href="my-art.html">here</a>.</p>
+<!-- /editor:home-gallery-link -->
+
   </main>
 
   <footer class="site-footer">
@@ -176,8 +210,8 @@ html.gallery-lightbox-open { overflow: hidden; }
 
   <script src="js/main.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<!-- editor:art-lightbox-script -->
-<script defer src="js/art-lightbox.js"></script>
-<!-- /editor:art-lightbox-script -->
+<!-- editor:image-order-script -->
+<script defer src="js/gallery-image-order.js"></script>
+<!-- /editor:image-order-script -->
 </body>
 </html>

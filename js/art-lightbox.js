@@ -1,4 +1,4 @@
-// Written by the Website Editor: photo previews for Home and My Art.
+// Written by the Website Editor: photo previews for My Art.
 (() => {
   let dialog;
   let trigger;
@@ -83,7 +83,7 @@
     });
 
     function findPhoto(image) {
-      for (const source of [image.currentSrc, image.getAttribute("src"), image.dataset.src]) {
+      for (const source of [image.currentSrc, image.dataset.orderedSrc, image.getAttribute("src"), image.dataset.src]) {
         const matches = bySource.get(absolute(source));
         if (!matches) continue;
         const title = image.closest("article")?.querySelector("h2, h3")?.textContent.trim();
@@ -124,17 +124,4 @@
   }
 
   window.GalleryLightbox = { attachStories };
-
-  const featured = document.querySelector("[data-lightbox-artworks]");
-  if (featured) {
-    const artworks = JSON.parse(featured.dataset.lightboxArtworks);
-    const slides = artworks.map(entries);
-    const allPhotos = slides.flat();
-    featured.addEventListener("click", event => {
-      const opener = event.target.closest("[data-lightbox-slide]");
-      if (!opener) return;
-      const start = slides.slice(0, Number(opener.dataset.lightboxSlide)).flat().length;
-      open(opener, allPhotos, start);
-    });
-  }
 })();

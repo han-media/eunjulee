@@ -13,9 +13,8 @@
   <meta property="og:url" content="https://eunjuleeart.com/my-art.html">
 <!-- editor:art-lightbox-style -->
 <style>
-.gallery-zoomable, .home-feature__photo { cursor: zoom-in; }
-.gallery-zoomable:focus-visible, .home-feature__photo:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
-.home-feature__photo { display: block; width: 100%; padding: 0; border: 0; background: transparent; }
+.gallery-zoomable { cursor: zoom-in; }
+.gallery-zoomable:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 html.gallery-lightbox-open { overflow: hidden; }
 .gallery-lightbox {
   box-sizing: border-box;
@@ -75,10 +74,93 @@ html.gallery-lightbox-open { overflow: hidden; }
 }
 </style>
 <!-- /editor:art-lightbox-style -->
+<!-- editor:gallery-header -->
+<style>
+html {
+  --gallery-header-fallback: 64px;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  scroll-padding-top: var(--gallery-header-height, var(--gallery-header-fallback));
+}
+html:has(.gallery-header > .art-tabs) { --gallery-header-fallback: 108px; }
+html:has(> body > .gallery-header), body:has(> .gallery-header) {
+  transform: none !important;
+  translate: none !important;
+  perspective: none !important;
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  contain: none !important;
+  will-change: auto !important;
+}
+body:has(> .gallery-header) {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-top: var(--gallery-header-height, var(--gallery-header-fallback));
+}
+.gallery-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  min-width: 0;
+  background: #fff;
+}
+.gallery-header > .site-nav {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  translate: none !important;
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  background: #fff;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.art-tabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: clamp(16px, 4vw, 28px);
+  max-width: var(--content-max, 72rem);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0 var(--gutter, 24px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  background: #fff;
+}
+.art-tabs::-webkit-scrollbar { display: none; }
+.art-tabs a {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 7px 0;
+  white-space: nowrap;
+  color: var(--color-text-muted, #595959);
+  border-bottom: 2px solid transparent;
+}
+.art-tabs a[aria-current] {
+  color: var(--color-text, #222);
+  border-color: var(--color-accent, #52796f);
+}
+.art-tabs a:focus-visible { outline-offset: -3px; }
+.gallery-header:has(.art-tabs) { border-bottom: 1px solid #ddd; }
+</style>
+<script defer src="js/gallery-header.js"></script>
+<!-- /editor:gallery-header -->
 </head>
 <body>
 
-  <nav class="site-nav">
+  <header class="gallery-header">
+<nav class="site-nav">
     <a href="index.html" class="site-nav__name">Eun Ju Lee Gallery</a>
     <button class="site-nav__menu-toggle" aria-expanded="false" aria-controls="primary-menu">Menu</button>
     <ul class="site-nav__menu" id="primary-menu">
@@ -93,6 +175,7 @@ html.gallery-lightbox-open { overflow: hidden; }
       </li>
     </ul>
   </nav>
+</header>
 
   <main>
     <div class="page-header">
@@ -125,5 +208,8 @@ html.gallery-lightbox-open { overflow: hidden; }
 <!-- editor:art-lightbox-script -->
 <script defer src="js/art-lightbox.js"></script>
 <!-- /editor:art-lightbox-script -->
+<!-- editor:image-order-script -->
+<script defer src="js/gallery-image-order.js"></script>
+<!-- /editor:image-order-script -->
 </body>
 </html>
