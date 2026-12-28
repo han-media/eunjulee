@@ -25,6 +25,42 @@ main > .under-construction {
 }
 main > .under-construction > :first-child { margin-top: 0; }
 main > .under-construction > :last-child { margin-bottom: 0; }
+</style><style>
+.home-feature {
+  box-sizing: border-box;
+  max-width: var(--content-max, 72rem);
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 32px) var(--gutter, 24px) 20px;
+  text-align: center;
+}
+.home-feature__track {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.home-feature__track::-webkit-scrollbar { display: none; }
+.home-feature figure { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+.home-feature img {
+  display: block;
+  width: 100%;
+  height: min(54vh, 62vw, 32rem);
+  object-fit: contain;
+}
+.home-feature figcaption { max-width: 58ch; margin: 0 auto; padding: 14px 12px 4px; overflow-wrap: anywhere; }
+.home-feature h2 { margin: 0; }
+.home-feature figcaption p { margin: 6px 0 0; line-height: 1.55; }
+.home-feature__controls { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.home-feature__controls button {
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 </style>
 <!-- /editor:home-style -->
 </head>
@@ -47,6 +83,19 @@ main > .under-construction > :last-child { margin-bottom: 0; }
   </nav>
 
   <main>
+<!-- editor:home-feature -->
+<section class="home-feature" id="home-feature" aria-label="Featured artwork">
+<div class="home-feature__track">
+<figure>
+  <img src="images/art/IMG_0880.jpg" alt="A Girl on a Stormy Beach">
+  <figcaption><h2>A Girl on a Stormy Beach</h2>
+      <p>Flower</p></figcaption>
+</figure>
+</div>
+
+</section>
+<!-- /editor:home-feature -->
+
     <section class="under-construction">
       <p>Still under construction. Some works available under "My Art".</p>
     </section>

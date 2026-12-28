@@ -26,7 +26,8 @@ const artStories = [
     "title": "A Girl on a Stormy Beach",
     "text": "Test",
     "category": "Featured",
-    "homeCaption": "Flower"
+    "homeCaption": "Flower",
+    "homeFeatured": true
   },
   {
     "images": [
@@ -71,7 +72,7 @@ const artStories = [
     "alt": "눈 덮인 산의 일출 (Sunrise in the Winter Mountains)",
     "title": "눈 덮인 산의 일출 (Sunrise in the Winter Mountains)",
     "text": "멀리 높은 눈 덮인 산 위로 떠오르는 해살은  이어진 눈 덮인 언덕 사이를 흐르는 강물을 발갛게 물들입니다. 작가는 겨울산의 해돋이를 생생하게 표현하며 시골 고향의 겨울날의 그리움을 표현하고자 하였습니다. 눈 덮인 산속과 흐르는 강물은 새로운 일출을 맞아 얼어붙은 겨울날의 추억을 떠올리게 합니다. 작가는 붓터치를 이용하여 겨울날의 해돋이 잔상을 생생하게 표현하고자 하였습니다.",
-    "category": "Landscapes"
+    "category": "Featured"
   },
   {
     "images": [
@@ -120,7 +121,7 @@ const artStories = [
     "alt": "Colorful Tree",
     "title": "Colorful Tree",
     "text": "Test",
-    "category": "Landscapes"
+    "category": "Featured"
   },
   {
     "images": [
@@ -128,7 +129,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Featured"
   },
   {
     "images": [
@@ -144,7 +146,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Featured"
   },
   {
     "images": [
@@ -193,7 +196,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Featured"
   },
   {
     "images": [
@@ -217,7 +221,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Featured"
   },
   {
     "images": [
@@ -234,7 +239,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Featured"
   },
   {
     "images": [
@@ -266,6 +272,7 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Featured"
   }
 ];
