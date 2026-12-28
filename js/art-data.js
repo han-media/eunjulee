@@ -180,4 +180,23 @@ const artStories = [
     title: "A Girl on a Stormy Beach",
     text: "Test",
   },
+  {
+    images: ["images/art/IMG_0885.jpg"],
+    alt: "A Girl on a Stormy Beach",
+    title: "A Girl on a Stormy Beach",
+    text: "Test",
+  },
+  {
+    images: ["images/art/IMG_0883jpg"],
+    alt: "A Girl on a Stormy Beach",
+    title: "A Girl on a Stormy Beach",
+    text: "Test",
+  },
+  {
+    images: ["images/art/IMG_0880.jpg"],
+    alt: "A Girl on a Stormy Beach",
+    title: "A Girl on a Stormy Beach",
+    text: "Test",
+  },
+  
 ];
