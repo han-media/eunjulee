@@ -11,6 +11,41 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="canonical" href="https://eunjuleeart.com/my-art.html">
   <meta property="og:url" content="https://eunjuleeart.com/my-art.html">
+<!-- editor:art-lightbox-style -->
+<style>
+.gallery-zoomable, .home-feature__photo { cursor: zoom-in; }
+.gallery-zoomable:focus-visible, .home-feature__photo:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.home-feature__photo { display: block; width: 100%; padding: 0; border: 0; background: transparent; }
+html.gallery-lightbox-open { overflow: hidden; }
+.gallery-lightbox {
+  box-sizing: border-box;
+  width: min(960px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-bg, #fff);
+  color: var(--color-text, #24332f);
+}
+.gallery-lightbox::backdrop { background: rgba(18, 22, 21, .76); }
+.gallery-lightbox__body { padding: clamp(12px, 3vw, 24px); }
+.gallery-lightbox__bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.gallery-lightbox__bar button {
+  min-width: 42px; min-height: 42px; padding: 4px 12px; border: 1px solid currentColor;
+  border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.gallery-lightbox__close { margin-left: auto; }
+.gallery-lightbox__image { display: block; width: 100%; height: min(54vh, 38rem); object-fit: contain; }
+.gallery-lightbox__caption { max-width: 64ch; margin: 0 auto; padding: 14px 4px 4px; overflow-wrap: anywhere; }
+.gallery-lightbox__caption h2, .gallery-lightbox__caption p { margin: 0; }
+.gallery-lightbox__caption p { margin-top: 8px; white-space: pre-wrap; line-height: 1.55; }
+.gallery-lightbox [hidden] { display: none; }
+</style>
+<!-- /editor:art-lightbox-style -->
 </head>
 <body>
 
@@ -58,5 +93,8 @@
   <script src="js/art-data.js"></script>
   <script src="js/render-art.js"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<!-- editor:art-lightbox-script -->
+<script defer src="js/art-lightbox.js"></script>
+<!-- /editor:art-lightbox-script -->
 </body>
 </html>

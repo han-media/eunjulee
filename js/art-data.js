@@ -80,7 +80,8 @@ const artStories = [
     ],
     "alt": "겨울의 잔상 (Winter Image)",
     "title": "겨울의 잔상 (Winter Image)",
-    "text": "눈 덮인 시골 고향의 겨울을 떠올리며 이 그림을 그렸습니다. 발이 푹푹 빠지며 걸었던 시골 고향의 겨울, 이 그림은 추웠던 그 시절의 혹독한 기억들을 떠올리게 합니다. 앙상한 겨울 나무들은 외로이 겨울의 추위를 견디며 서 있습니다, 고향의 겨울은 너무나 추웠습니다. 발목까지 빠지며 걸었던 그날의 겨울은 이제 그리운 겨울 추억의 잔상이 되어 남아 있습니다. 작가는 붓터치를 이용하여 세밀하게 그 겨울을 화폭에 담아 보고자 하였습니다."
+    "text": "눈 덮인 시골 고향의 겨울을 떠올리며 이 그림을 그렸습니다. 발이 푹푹 빠지며 걸었던 시골 고향의 겨울, 이 그림은 추웠던 그 시절의 혹독한 기억들을 떠올리게 합니다. 앙상한 겨울 나무들은 외로이 겨울의 추위를 견디며 서 있습니다, 고향의 겨울은 너무나 추웠습니다. 발목까지 빠지며 걸었던 그날의 겨울은 이제 그리운 겨울 추억의 잔상이 되어 남아 있습니다. 작가는 붓터치를 이용하여 세밀하게 그 겨울을 화폭에 담아 보고자 하였습니다.",
+    "category": "Landscapes"
   },
   {
     "images": [
@@ -88,7 +89,8 @@ const artStories = [
     ],
     "alt": "Courtyard Entrance",
     "title": "Courtyard Entrance",
-    "text": "Test"
+    "text": "Test",
+    "category": "Other"
   },
   {
     "images": [
@@ -96,7 +98,8 @@ const artStories = [
     ],
     "alt": "Scene of Rocky Valley",
     "title": "Scene of Rocky Valley",
-    "text": "Test"
+    "text": "Test",
+    "category": "Featured"
   },
   {
     "images": [
@@ -104,7 +107,8 @@ const artStories = [
     ],
     "alt": "Landscape of Woods",
     "title": "Landscape of Woods",
-    "text": "Test"
+    "text": "Test",
+    "category": "Featured"
   },
   {
     "images": [
@@ -112,7 +116,8 @@ const artStories = [
     ],
     "alt": "Childhood at Sunset Beach",
     "title": "Childhood at Sunset Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Portraits"
   },
   {
     "images": [
@@ -138,7 +143,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Other"
   },
   {
     "images": [
@@ -164,7 +170,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Landscapes"
   },
   {
     "images": [
@@ -172,7 +179,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Other"
   },
   {
     "images": [
@@ -180,7 +188,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Landscapes"
   },
   {
     "images": [
@@ -188,7 +197,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Still Life"
   },
   {
     "images": [
@@ -197,7 +207,7 @@ const artStories = [
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
     "text": "Test",
-    "category": "Featured"
+    "category": "Landscapes"
   },
   {
     "images": [
@@ -205,7 +215,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Still Life"
   },
   {
     "images": [
@@ -213,7 +224,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Other"
   },
   {
     "images": [
@@ -222,7 +234,7 @@ const artStories = [
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
     "text": "Test",
-    "category": "Featured"
+    "category": "Landscapes"
   },
   {
     "images": [
@@ -248,7 +260,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Other"
   },
   {
     "images": [
@@ -256,7 +269,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Other"
   },
   {
     "images": [
@@ -264,7 +278,8 @@ const artStories = [
     ],
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "text": "Test",
+    "category": "Still Life"
   },
   {
     "images": [
@@ -273,6 +288,6 @@ const artStories = [
     "alt": "A Girl on a Stormy Beach",
     "title": "A Girl on a Stormy Beach",
     "text": "Test",
-    "category": "Featured"
+    "category": "Other"
   }
 ];

@@ -1,5 +1,5 @@
 // Written by the Website Editor: draws the category tabs and the art list
-var artCategories = ["Featured", "Landscapes", "Portraits", "Still Life"];
+var artCategories = ["Featured", "Landscapes", "Portraits", "Still Life", "Other"];
 
 document.addEventListener("DOMContentLoaded", function () {
   if (typeof artStories === "undefined") return;
@@ -37,4 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
   renderStoryList("story-list", "story-guide", shown, { guideLabel: "Jump to a piece" });
+  if (window.GalleryLightbox) {
+    window.GalleryLightbox.attachStories(document.getElementById("story-list"), shown);
+  }
 });
