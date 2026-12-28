@@ -117,9 +117,10 @@ const artStories = [
     "images": [
       "images/art/IMG_1070.jpg"
     ],
-    "alt": "A Girl on a Stormy Beach",
-    "title": "A Girl on a Stormy Beach",
-    "text": "Test"
+    "alt": "Colorful Tree",
+    "title": "Colorful Tree",
+    "text": "Test",
+    "category": "Landscapes"
   },
   {
     "images": [
