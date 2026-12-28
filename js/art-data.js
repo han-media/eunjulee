@@ -168,8 +168,8 @@ const artStories = [
     "images": [
       "images/art/IMG_1077.jpg"
     ],
-    "alt": "A Girl on a Stormy Beach",
-    "title": "A Girl on a Stormy Beach",
+    "alt": "Pad",
+    "title": "Pad",
     "text": "Test",
     "category": "Landscapes"
   },

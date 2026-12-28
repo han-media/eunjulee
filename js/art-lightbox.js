@@ -11,16 +11,10 @@
     element.setAttribute("aria-label", "Artwork photo preview");
     element.innerHTML = `
       <div class="gallery-lightbox__body">
-        <div class="gallery-lightbox__bar">
-          <button type="button" data-prev aria-label="Previous photo">←</button>
-          <button type="button" data-next aria-label="Next photo">→</button>
-          <span data-count aria-live="polite"></span>
-          <button type="button" class="gallery-lightbox__close" autofocus>Close</button>
-        </div>
+        <button type="button" data-prev aria-label="Previous photo">←</button>
         <img class="gallery-lightbox__image" alt="">
-        <div class="gallery-lightbox__caption">
-          <h2></h2><p data-medium></p><p data-caption></p><p data-story></p>
-        </div>
+        <button type="button" data-next aria-label="Next photo">→</button>
+        <button type="button" class="gallery-lightbox__close" aria-label="Close photo preview" autofocus>×</button>
       </div>`;
     document.body.appendChild(element);
     element.querySelector("[data-prev]").addEventListener("click", () => show(index - 1));
@@ -47,20 +41,10 @@
 
   function show(position) {
     index = (position + photos.length) % photos.length;
-    const { source, artwork, caption } = photos[index];
-    const title = artwork.title || "Untitled";
+    const { source, artwork } = photos[index];
     const image = dialog.querySelector("img");
     image.src = source;
-    image.alt = artwork.alt || title;
-    dialog.querySelector("h2").textContent = title;
-    for (const [selector, value] of [
-      ["[data-medium]", artwork.meta], ["[data-caption]", caption], ["[data-story]", artwork.text]
-    ]) {
-      const paragraph = dialog.querySelector(selector);
-      paragraph.textContent = value || "";
-      paragraph.hidden = !value;
-    }
-    dialog.querySelector("[data-count]").textContent = `${index + 1} / ${photos.length}`;
+    image.alt = artwork.alt || artwork.title || "Artwork photo";
   }
 
   function open(opener, entries, start) {
@@ -69,12 +53,11 @@
     if (dialog.open) return;
     trigger = opener;
     photos = entries;
-    for (const selector of ["[data-prev]", "[data-next]", "[data-count]"]) {
+    for (const selector of ["[data-prev]", "[data-next]"]) {
       dialog.querySelector(selector).hidden = photos.length < 2;
     }
     show(start);
     dialog.showModal();
-    dialog.scrollTop = 0;
     document.documentElement.classList.add("gallery-lightbox-open");
   }
 
@@ -82,8 +65,8 @@
     return artwork.images || (artwork.image ? [artwork.image] : []);
   }
 
-  function entries(artwork, caption) {
-    return paths(artwork).map(source => ({ source, artwork, caption }));
+  function entries(artwork) {
+    return paths(artwork).map(source => ({ source, artwork }));
   }
 
   function absolute(source) {
@@ -91,14 +74,13 @@
   }
 
   function attachStories(list, artworks) {
+    const sectionPhotos = artworks.flatMap(entries);
     const bySource = new Map();
-    for (const artwork of artworks) {
-      paths(artwork).forEach((source, position) => {
-        const url = absolute(source);
-        if (!bySource.has(url)) bySource.set(url, []);
-        bySource.get(url).push({ artwork, position });
-      });
-    }
+    sectionPhotos.forEach(({source, artwork}, position) => {
+      const url = absolute(source);
+      if (!bySource.has(url)) bySource.set(url, []);
+      bySource.get(url).push({ artwork, position });
+    });
 
     function findPhoto(image) {
       for (const source of [image.currentSrc, image.getAttribute("src"), image.dataset.src]) {
@@ -133,7 +115,7 @@
       const photo = image && findPhoto(image);
       if (!photo) return;
       event.preventDefault();
-      open(control || image, entries(photo.artwork), photo.position);
+      open(control || image, sectionPhotos, photo.position);
     }
     list.addEventListener("click", activate);
     list.addEventListener("keydown", event => {
@@ -146,7 +128,7 @@
   const featured = document.querySelector("[data-lightbox-artworks]");
   if (featured) {
     const artworks = JSON.parse(featured.dataset.lightboxArtworks);
-    const slides = artworks.map(artwork => entries(artwork, artwork.homeCaption));
+    const slides = artworks.map(entries);
     const allPhotos = slides.flat();
     featured.addEventListener("click", event => {
       const opener = event.target.closest("[data-lightbox-slide]");
