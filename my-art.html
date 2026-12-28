@@ -80,9 +80,11 @@ html {
   --gallery-header-fallback: 64px;
   overflow-x: clip;
   overscroll-behavior-y: none;
-  scroll-padding-top: var(--gallery-header-height, var(--gallery-header-fallback));
+  scroll-padding-top: calc(var(--gallery-header-height, var(--gallery-header-fallback)) +
+                           var(--gallery-anchor-gap, 0px));
 }
 html:has(.gallery-header > .art-tabs) { --gallery-header-fallback: 108px; }
+html:has(body > main > .story-page) { --gallery-anchor-gap: clamp(16px, 2vw, 28px); }
 html:has(> body > .gallery-header), body:has(> .gallery-header) {
   transform: none !important;
   translate: none !important;
@@ -153,6 +155,21 @@ body:has(> .gallery-header) {
 }
 .art-tabs a:focus-visible { outline-offset: -3px; }
 .gallery-header:has(.art-tabs) { border-bottom: 1px solid #ddd; }
+body > .gallery-header ~ main {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+body > .gallery-header ~ main > .page-header:first-child {
+  margin-block-start: 0;
+  padding-block-start: clamp(24px, 4vw, 52px);
+}
+body > .gallery-header ~ main > .page-header:first-child > h1 { margin-block-start: 0; }
+@media (min-width: 64rem) {
+  .story-page > #story-guide {
+    top: calc(var(--gallery-header-height, var(--gallery-header-fallback)) +
+              var(--gallery-anchor-gap, 24px));
+  }
+}
 </style>
 <script defer src="js/gallery-header.js"></script>
 <!-- /editor:gallery-header -->
